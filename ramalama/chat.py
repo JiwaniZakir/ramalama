@@ -481,7 +481,7 @@ class RamaLamaShell(cmd.Cmd):
 
         # Handle multi-line input (backslash continuation)
         self.content.append(user_content.rstrip(" \\"))
-        if user_content.endswith(" \\"):
+        if user_content.endswith("\\"):
             return False
 
         content = "\n".join(self.content)
