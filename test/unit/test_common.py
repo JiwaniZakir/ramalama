@@ -21,6 +21,7 @@ from ramalama.common import (
     ensure_image,
     find_in_cdi,
     get_accel,
+    get_podman_machine_cdi_config,
     load_cdi_config,
     populate_volume_from_image,
     rm_until_substring,
@@ -582,6 +583,13 @@ def test_find_in_cdi_broken(mock_isdir, mock_walk, visible, conf, unconf):
 @patch("ramalama.common.load_cdi_config", return_value=None)
 def test_find_in_cdi_no_config(mock_load_cdi_config):
     assert find_in_cdi(["all"]) == ([], ["all"])
+
+
+@patch("ramalama.common.run_cmd", side_effect=subprocess.CalledProcessError(1, "podman"))
+def test_get_podman_machine_cdi_config_missing_file(mock_run_cmd):
+    # On Windows, if /etc/cdi/nvidia.yaml does not exist in the podman machine,
+    # run_cmd raises CalledProcessError. The function should return None gracefully.
+    assert get_podman_machine_cdi_config() is None
 
 
 class TestPopulateVolumeFromImage:
